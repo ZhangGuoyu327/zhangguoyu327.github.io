@@ -1,45 +1,54 @@
-const projects = [
-  ['车辆黑烟检测','RKNN · OpenCV · FFmpeg',
-    '路侧视频里，单张截图很难解释一次排烟过程。系统检测疑似黑烟，按林格曼等级评估烟色深浅，生成带标注的证据帧和视频片段。',
-    '在烟区内选取五个位置做灰度采样，逐帧计算等级并汇总。路侧版本还接入了车牌识别和平台上报。',
-    '分级流程已做视频测试。现场仍有误报，需回看连续帧，核对烟区和车辆的关联。'],
-  ['秸秆焚烧监测','FastAPI · MySQL · RKNN',
-    '同一处烟雾可能持续数分钟。多路摄像头接入后，值班人员需要看到独立火点，减少同一事件的重复提醒。',
-    '按通道维护检测状态，过滤灰帧和损坏帧。根据火点位置和上报时间判断是否重复，保存告警并跟踪上传状态。',
-    '已在边缘设备上完成多路联测。现场复核时将疑似焚烧和其他烟雾分开记录，保留人工判断环节。'],
-  ['无人机裸土识别','Python · YOLO · RK3588',
-    '巡查人员需要从长航拍视频中找到裸露地块。系统定时获取视频，筛选候选帧，成对保存原图和标注图。',
-    '按视频片段分配推理任务，剔除嵌套框并合并重叠框。记录已保存的帧，便于任务恢复和结果上报。',
-    '已用长视频对比模型输出。相邻帧会多次拍到同一地块，评估时分别统计抓拍帧数和独立场景数。'],
-  ['边缘模型部署','PyTorch · ONNX · RKNN',
-    '把训练模型移到 RK3588 后，需要确认输入格式、输出解析和原图坐标都能对应。',
-    '经 ONNX 转换模型，按比例缩放并补边。推理后去除补边偏移，再按缩放比例将检测框映射回原图。',
-    '转换流程已用于多个检测项目。用同一张图核对各阶段输出，可以把框偏移问题定位到预处理或坐标还原环节。']
-]
 const $=id=>document.getElementById(id)
-const tabs=projects.map(([title],i)=>{
-  const button=document.createElement('button')
-  button.innerHTML='<small>0'+(i+1)+' / PROJECT</small>'+title
-  button.onclick=()=>selectProject(i)
-  $('tabs').append(button)
-  return button
+const sets={
+ smoke:[[13,'在摄像头预览中设置检测范围'],[14,'现场抓拍 · 同时检查烟区与设备位置'],[49,'车头画面 · 关联车牌识别结果']],
+ platform:[[27,'告警列表 · 同屏查看不同时间的抓拍记录'],[38,'平台详情 · 放大查看单次告警']],
+ fire:[[58,'疑似烟柱 · 山坡远景'],[62,'疑似烟柱 · 屋顶后方'],[66,'疑似烟柱 · 居民区远景']],
+ soil:[[91,'城市地块 · 大面积裸土'],[82,'田块边缘 · 植被与翻耕区'],[86,'绿地边缘 · 局部候选区']]
+}
+const path=id=>'media/'+id+([13,27,38].includes(id)?'.png':id===14?'.jpeg':'.jpg')
+let current,position
+function show(list,n){
+ current=list
+ position=(n+list.length)%list.length
+ const [id,title]=list[position]
+ $('zoom').src=$('original').href=path(id)
+ $('zoom').alt=title
+ $('label').textContent=(position+1)+' / '+list.length+'　'+title
+ if(!$('viewer').open)$('viewer').showModal()
+}
+$('close').onclick=()=>$('viewer').close()
+$('prev').onclick=()=>show(current,position-1)
+$('next').onclick=()=>show(current,position+1)
+$('viewer').onkeydown=e=>{
+ if(e.key==='ArrowLeft')$('prev').click()
+ if(e.key==='ArrowRight')$('next').click()
+}
+document.querySelectorAll('.gallery').forEach(g=>{
+ const list=sets[g.dataset.set]
+ list.forEach(([id,title],n)=>{
+  const btn=document.createElement('button')
+  btn.innerHTML='<img loading="lazy" src="'+path(id)+'" alt=""><span>'+title+' ↗</span>'
+  btn.onclick=()=>g.dataset.set==='soil'
+    ?show([[id,title+' · 检测结果'],[id+'-raw',title+' · 原图']],0)
+    :show(list,n)
+  g.append(btn)
+ })
 })
-function selectProject(i){
-  const [title,tools,goal,method,result]=projects[i]
-  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
-  $('scene').innerHTML=illustration(i,'hero')
-  $('caption').textContent=title+' · 功能示意'
-  $('detail').innerHTML=`<div><div class="preview">${illustration(i,'detail')}</div><p>${tools}</p></div>
-  <div><h3>${title}</h3><p>${goal}</p><strong>我参与的实现</strong><p>${method}</p><strong>测试与复核</strong><p>${result}</p></div>`
+let frame=91, raw=false
+function render(){
+ const name=sets.soil.find(([id])=>id===frame)[1].split(' · ')[0]
+ $('scene').src=path(frame+(raw?'-raw':''))
+ $('scene').alt=$('caption').textContent=name+(raw?' · 原始画面':' · 检测结果')
+ $('toggle').textContent=raw?'查看检测结果':'查看原图'
+ document.querySelectorAll('[data-frame]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.frame)===frame))
+ $('full').onclick=e=>{e.preventDefault();show([[frame,name+' · 检测结果'],[frame+'-raw',name+' · 原始画面']],Number(raw))}
 }
-$('toggle').onclick=()=>{
-  const hidden=$('scene').classList.toggle('clean')
-  $('toggle').setAttribute('aria-pressed',!hidden)
-  $('toggle').textContent=hidden?'显示标注':'隐藏标注'
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{frame=Number(b.dataset.frame);render()})
+$('toggle').onclick=()=>{raw=!raw;render()}
+render()
+for(const [name,ms] of [['YOLOv8n',77.1],['YOLO26n',84],['YOLO26s',141.4]]){
+ $('bars').innerHTML+='<div>'+name+'<span>'+ms.toFixed(1)+' ms</span><div style="width:'+ms/1.5+'%"></div></div>'
 }
-selectProject(0)
-
-// Standalone illustration of intersection over union, using synthetic boxes.
 function updateBoxes(){
   const shift=Number($('distance').value)
   const intersection=Math.max(0,160-shift)*100
@@ -52,3 +61,26 @@ function updateBoxes(){
 }
 $('distance').oninput=updateBoxes
 updateBoxes()
+const zone=$('zone')
+let start
+function drawRegion(x,y,w,h){
+ Object.assign($('region').style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
+}
+$('reset').onclick=()=>drawRegion(49,18,45,62)
+$('reset').click()
+function point(e){
+ const b=zone.getBoundingClientRect()
+ const limit=v=>Math.max(0,Math.min(v*100,100))
+ return [limit((e.clientX-b.left)/b.width),limit((e.clientY-b.top)/b.height)]
+}
+zone.onpointerdown=e=>{
+ if(!e.isPrimary)return
+ zone.setPointerCapture(e.pointerId)
+ start=point(e)
+}
+zone.onpointermove=e=>{
+ if(!start||!e.isPrimary)return
+ const [a,b]=start,[x,y]=point(e)
+ if(Math.abs(x-a)>2&&Math.abs(y-b)>2)drawRegion(Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b))
+}
+zone.onlostpointercapture=()=>{start=null}

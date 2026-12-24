@@ -3,46 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>计算机视觉与边缘 AI · 实习作品集</title>
+<title>ZhangGuoyu327 · 计算机视觉与边缘 AI 实习作品集</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="scenes.js"></script>
 <script defer src="app.js"></script>
 </head>
-<body>
-<header><div class="wrap bar"><a class="brand" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 11V2H11 M21 2H30V11 M30 21V30H21 M11 30H2V21"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg><span id="name">VISION / CV</span></a>
-<nav><a href="#projects">项目作品</a><a href="#skills">技术能力</a><a id="github" hidden>GitHub ↗</a></nav></div></header>
-<main id="home" class="wrap">
+<body id="home">
+<header><div class="wrap bar"><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 11V2H11 M21 2H30V11 M30 21V30H21 M11 30H2V21"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>ZhangGuoyu327</a>
+<nav><a href="#projects">项目</a><a href="#process">工作记录</a><a href="https://github.com/ZhangGuoyu327">GitHub ↗</a></nav></div></header>
+<main class="wrap">
 <section class="hero">
 <div><small><i></i> COMPUTER VISION &nbsp; / &nbsp; PORTFOLIO</small>
 <h1>计算机视觉<br><em>与边缘 AI</em></h1>
-<p>实习期间，我为无人机巡查和路侧监测开发视觉算法，把模型部署到边缘设备，生成可复核的告警。</p>
-<a class="cta" href="#projects">查看项目 <b>↓</b></a>
-</div>
-<div class="screen"><div id="scene"></div>
-<div class="controls"><span id="caption"></span><button id="toggle" aria-pressed="true">隐藏标注</button></div></div>
+<p>我把目标检测模型部署到边缘设备，让检测站能回看车辆排烟过程，让巡查人员能从山间监控和无人机视频中快速找到需要复核的画面。</p>
+<a class="cta" href="#projects">查看实测案例 <b>↓</b></a></div>
+<div class="screen"><a href="#viewer" id="full"><img id="scene" src="media/91.jpg" alt="无人机拍摄的施工地块，红框标注裸土"></a>
+<div class="controls"><span id="caption">航拍裸土 · 检测结果</span><button id="toggle">查看原图</button></div>
+<div class="choices"><button data-frame="91">城市地块</button><button data-frame="82">田块边缘</button><button data-frame="86">绿地边缘</button></div></div>
 </section>
 <section id="projects">
-<div class="sectionTitle"><h2>项目作品</h2><small>SELECTED WORK &nbsp; / &nbsp; 04</small></div>
-<div id="tabs"></div>
-<article id="detail" aria-live="polite"></article>
+<div class="sectionTitle"><h2>项目实录</h2><small>FIELD NOTES / 04</small></div>
+<div id="tabs"><a href="#smoke"><small>01 / VIDEO</small>车辆黑烟检测 ↘</a><a href="#fire"><small>02 / ALERTS</small>秸秆焚烧监测 ↘</a><a href="#soil"><small>03 / UAV</small>无人机裸土识别 ↘</a><a href="#edge"><small>04 / RKNN</small>边缘模型部署 ↘</a></div>
+<p class="hint">以下为实习期间的阶段测试与现场记录，最终版本效果可能有所不同。点击图片可放大查看。</p>
 </section>
-<section aria-label="交互演示">
-<div class="sectionTitle"><h2>重叠框合并实验</h2><small>INTERACTIVE</small></div>
-<article>
-<svg id="boxes" role="img" aria-label="两个候选框的重叠区域" viewBox="0 0 430 160" stroke-width="2"></svg>
-<div><h3 id="score" aria-live="polite"></h3>
-<label for="distance">拖动滑块，改变两个检测框的水平间距</label>
-<input type="range" id="distance" min="0" max="210" value="40" style="width:100%;accent-color:#c2fa64;margin:18px 0">
-<p>交并比（IoU）是交集面积除以并集面积。这里用合成数据演示裸土检测的后处理，当交并比达到 0.5 时，用虚线标出合并范围。阈值仅用于演示。</p></div>
-</article>
-</section>
-<section id="skills">
-<div class="sectionTitle"><h2>技术能力</h2><small>TOOLKIT</small></div>
+<section id="smoke" class="case">
+<small>01　/　OpenCV · FFmpeg · RKNN</small>
+<h2>车辆黑烟检测</h2>
+<p class="lead">检测站的摄像头贴近地面，轮胎、设备阴影和排气可能同时出现在画面里。为了让复核人员看清烟雾何时出现、如何扩散，我把单帧检测和连续视频一起保留下来。</p>
+<div class="pair">
+<figure><video controls playsinline preload="none" poster="media/0.jpg" src="media/clip0.mp4"></video><figcaption>车底机位 · 观察烟团扩散时蓝框如何变化</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="media/2.jpg" src="media/clip1.mp4"></video><figcaption>侧向机位 · 观察车辆和检测设备遮挡下的预测区域</figcaption></figure></div>
 <div class="grid">
-<div><h3>视觉算法</h3><p>用 YOLO 检测目标，用 OpenCV 处理视频帧。按场景复核误报，区分重复抓拍和独立事件。</p></div>
-<div><h3>模型部署</h3><p>将 PyTorch 模型经 ONNX 转换为 RKNN，在 RK3588 上检查输入预处理和检测框坐标还原。</p></div>
-<div><h3>系统集成</h3><p>用 Python 接入多路视频，保存告警记录，联调平台上报流程，在 Linux 设备上配置服务自启动。</p></div>
-</div></section>
-<footer>计算机视觉实习作品集 <a href="#home">回到顶部 ↑</a></footer>
-</main></body></html>
-
+<div><h3>限定检测范围</h3><p>在设备预览页拖动绿色选框，把检测范围对准排烟区域。更换机位后，先检查预览里的坐标，再启动检测。</p></div>
+<div><h3>分开判断位置和深浅</h3><p>检测模型给出候选烟区。林格曼分级模块在区域内选取五个位置，按灰度计算等级，逐帧汇总并生成证据帧。视频中的置信度与烟色等级含义不同。</p></div>
+<div><h3>关联车辆与事件</h3><p>另一路画面识别车牌，配合告警抓拍和平台上报。复核时会检查车牌是否更新，以及烟区有没有落在设备或阴影上。</p></div>
+</div>
+<div class="gallery" data-set="smoke"></div>
+</section>
+<section id="fire" class="case">
+<small>02　/　FastAPI · MySQL · 多路视频</small>
+<h2>秸秆焚烧监测</h2>
+<p class="lead">山区远景里，一缕烟可能只占画面一角。同一处烟持续几分钟就能触发多次告警。我按通道检查画面质量，再根据位置和时间判断是否需要重复上报。</p>
+<div class="gallery" data-set="fire"></div>
+<div class="gallery" data-set="platform"></div>
+<div class="grid"><div><h3>接入监控</h3><p>从硬盘录像机接入多路视频，按通道独立处理。网络断开后尝试重连，遇到灰帧或损坏帧时先过滤，避免送入模型。</p></div>
+<div><h3>合并重复提醒</h3><p>同一机位反复拍到相近位置的烟柱时，系统对照已有火点的位置和上报时间，决定是否新增提醒。</p></div>
+<div><h3>回看告警</h3><p>告警入库后，值班人员可以从列表打开现场截图，结合山脊、屋顶等参照物判断烟雾来源。疑似焚烧还需要人工核实。</p></div></div>
+</section>
+<section id="soil" class="case">
+<small>03　/　YOLO · Python · 视频分段推理</small>
+<h2>无人机裸土识别</h2>
+<p class="lead">从高空看，施工地块、翻耕田地和稀疏植被容易混在一起。点击任一画面，再切换原图与结果图，可以直接检查红框覆盖了哪些地表。</p>
+<div class="gallery" data-set="soil"></div>
+<div class="grid"><div><h3>自动获取巡查视频</h3><p>定时任务下载视频，按片段分配推理工作。程序记录已保存的帧，任务中断后可以检查进度，减少重复处理。</p></div>
+<div><h3>把框还原到航拍原图</h3><p>先等比例缩放并补边，再把模型输出映射回原图。对落在大框内的小框和明显重叠的框分别处理，便于查看整块区域。</p></div>
+<div><h3>保留同一帧的两个版本</h3><p>原图保留地表细节，结果图带类别和置信度。两张图配对保存，复核人员可以判断红框内是否混入道路、农田或建筑。</p></div></div>
+<details><summary>展开阶段测试与对照结果</summary><div class="pair report"><div>
+<h3>同批巡查多检出 184 处，增加 25 处误检</h3>
+<p>在一组阶段测试中，本方案按置信度 [0.75, 1) 筛选，记录了 3,136 张图片，对照系统记录了 1,946 张。汇总后，本方案检出 691 处真实裸土，误检 29 处，精确率 95.97%。对照系统检出 507 处，误检 4 处，精确率 99.22%。</p>
+<p>如果巡查优先减少漏检，复核人员就要承担额外工作。其中一组有人工清点记录，以约 158 处为基准，本方案命中 147 处，召回率约 93.0%，对照系统命中 109 处，约 69.0%。该子集的召回率只代表这组样本。</p>
+</div>
+<div><table><caption>裸土识别 · 阶段对照测试</caption>
+<thead><tr><th>指标</th><th>本方案</th><th>对照系统</th></tr></thead>
+<tbody><tr><td>抓拍图片</td><td>3,136</td><td>1,946</td></tr><tr><td>真实检出</td><td>691</td><td>507</td></tr><tr><td>误检</td><td>29</td><td>4</td></tr><tr><td>精确率</td><td>95.97%</td><td>99.22%</td></tr></tbody></table>
+<p class="hint">精确率 = 真实检出 ÷（真实检出 + 误检）。按批次汇总，地块可能重复出现。上方航拍图来自另一批样本，仅展示检测效果。</p></div></div>
+</details></section>
+<section id="edge" class="case">
+<small>04　/　PyTorch → ONNX → RKNN</small>
+<h2>RK3588 边缘模型部署</h2>
+<p class="lead">模型转换完成后，我在边缘设备上接入摄像头，检查输入尺寸、画面坐标和告警抓拍。现场机位不同，检测区域也需要跟着调整。</p>
+<div class="pair"><div><div id="zone"><img draggable="false" src="media/zone.jpg" alt="车底摄像头的原始画面"><div id="region"></div></div>
+<div class="controls"><span>真实视频帧 · 交互演示</span><button id="reset">重置范围</button></div></div>
+<div><h3>试着给排烟区域画一个框</h3><p>在画面上按住并拖动，框住车底排气的位置。绿色区域表示希望模型重点检查的范围。现场配置时，要尽量保留烟团扩散的空间，同时避开无关设备。</p>
+<p>这里演示设备端的选区操作，仅改变页面上的选框。实际推理在 RK3588 上完成。</p></div></div>
+<details><summary>展开模型转换与端侧性能测试</summary><p>PyTorch 模型先导出为 ONNX，再转换为 RKNN。车辆黑烟单类别测试中，三个版本各跑了 121 张图片。</p><div class="pair report"><div><h3>单图平均总耗时 · 毫秒</h3><div id="bars"></div><p class="hint">取自 RKNN 平台评测记录。这里统计推理与后处理，视频解码、网络和数据库耗时另计。</p></div>
+<div><h3>小模型也要比较实际延迟</h3><p>YOLO26n 文件最小，为 6.98 MB。YOLOv8n 的文件为 7.54 MB，但单图总耗时少 6.9 ms。两者后处理平均都只需 1.1 ms，差距主要来自推理。</p><p>若优先考虑响应时间，这批测试中我会先选 YOLOv8n。它的推理耗时中位数为 74.4 ms，P95 为 105.9 ms。多路并发时还要检查排队和丢帧情况，并单独验证检测质量。</p></div></div>
+</details></section>
+<section id="process" class="case">
+<small>WORK LOG　/　DATA → DEPLOYMENT</small><h2>从样本整理到现场复核</h2>
+<div class="grid">
+<div><h3>01　整理训练数据</h3><p>把原图与同名标签配对，检查漏标和偏移。对车底阴影、山间云雾等容易混淆的背景，单独整理负样本。</p></div>
+<div><h3>02　检查推理结果</h3><p>切换同一帧的原图和标注图，检查模型有没有把相邻地块合在一起，或者把同一目标框了多次。<a href="#home">回到首屏切换原图 ↑</a></p></div>
+<div><h3>03　回看误报</h3><p>按日期、通道整理现场截图，分开保留疑似目标和错误告警。遇到新机位时，先复查检测范围和画面质量，再决定是否补充负样本或调整阈值。</p></div></div></section>
+<details><summary>动手体验 · 两个重叠的检测框如何合并</summary>
+<article><svg id="boxes" role="img" aria-label="两个候选框的重叠区域" viewBox="0 0 430 160" stroke-width="2"></svg>
+<div><h3 id="score" aria-live="polite"></h3><label for="distance">拖动滑块，改变两个检测框的水平间距</label>
+<input type="range" id="distance" min="0" max="210" value="40" style="width:100%;accent-color:#c2fa64;margin:18px 0">
+<p>交并比（IoU）是交集面积除以并集面积。这个实验使用合成数据，当交并比达到 0.5 时，虚线标出合并范围。阈值仅用于演示。</p></div></article></details>
+<footer><a href="https://github.com/ZhangGuoyu327">ZhangGuoyu327 ↗</a><a href="#home">回到顶部 ↑</a></footer>
+</main>
+<dialog id="viewer"><div class="controls"><span id="label"></span><button id="close">关闭 ×</button></div><img id="zoom" alt=""><div class="controls"><button id="prev">← 上一张</button><a id="original" target="_blank" rel="noopener">查看大图 ↗</a><button id="next">下一张 →</button></div></dialog>
+</body></html>
