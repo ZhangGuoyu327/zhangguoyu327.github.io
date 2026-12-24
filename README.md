@@ -2,7 +2,9 @@
 
 我在实习期间参与了环境监测系统的开发，从训练样本整理、视频推理到 RK3588 现场部署。这份作品集用实际抓拍、系统界面和视频展示项目功能。素材来自阶段测试，最终版本可能有所不同。
 
-![作品集首页](preview.png)
+[打开在线作品集](https://zhangguoyu327.github.io/) · [视频回看](https://zhangguoyu327.github.io/#smoke) · [同帧对照](https://zhangguoyu327.github.io/#soil) · [跟踪实验](https://zhangguoyu327.github.io/#track)
+
+[![作品集首页](preview.png)](https://zhangguoyu327.github.io/)
 
 ## 车辆黑烟检测
 
@@ -11,6 +13,12 @@
 [![车底视角](media/0.jpg)](media/clip0.mp4)
 
 [侧向机位视频](media/clip1.mp4) · [摄像头选区界面](media/13.png) · [现场检测抓拍](media/14.jpeg)
+
+### 排烟与烟色采样
+
+[播放后置机位的排烟视频](media/grading.mp4)。模型用红框标记烟团，早期分级方案在中心绿色区域采样，后续版本增加了四角采样。
+
+![林格曼烟色采样](media/sample14.jpeg)
 
 ## 秸秆焚烧监测
 
@@ -21,6 +29,8 @@
 | ![山坡](media/58.jpg) | ![屋顶](media/62.jpg) | ![村庄](media/66.jpg) |
 
 [告警列表](media/27.png) · [单条告警](media/38.png)
+
+[拖动查看村庄、山谷和水库的同帧对照](https://zhangguoyu327.github.io/#fire)
 
 ## 无人机裸土识别
 
@@ -34,6 +44,12 @@
 ## RK3588 边缘部署
 
 模型经 PyTorch、ONNX 转换到 RKNN。部署时核对输入格式、缩放补边和坐标还原，并结合设备上的推理耗时与后处理开销选择模型。
+
+[查看模型配置界面与检测范围交互](https://zhangguoyu327.github.io/#edge)。页面中的配置截图来自离线渲染的项目模板。
+
+## 实验室人员跟踪原型
+
+YOLO 检测人体，ByteTrack 关联相邻帧，DeepFace 将识别结果与轨迹关联。[逐帧查看检测框](https://zhangguoyu327.github.io/#track) 展示从原始演示视频提取的位置变化，不包含人员原始影像。
 
 ## 本地体验
 
