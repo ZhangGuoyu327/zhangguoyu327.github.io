@@ -157,3 +157,5 @@ td,th{padding:6px 2px}
 .mosaic a:nth-child(-n+2){aspect-ratio:1.15}
 .options button{padding:6px}
 }
+
+.sourceLink{color:var(--lime);font-size:14px;display:inline-block;padding:5px 0}.sourceLink:hover{text-decoration:underline}

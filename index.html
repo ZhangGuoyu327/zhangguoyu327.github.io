@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZhangGuoyu327 · 计算机视觉与边缘 AI 实习作品集</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="app.js?v=5"></script>
 </head>
 <body id="home">
@@ -31,6 +31,7 @@
 <section id="smoke" class="case">
 <small>01　/　OpenCV · FFmpeg · RKNN</small>
 <h2>车辆黑烟检测</h2>
+<a class="sourceLink" href="https://github.com/ZhangGuoyu327/vehicle-smoke-detection">GitHub 源码 · 烟区五点采样 ↗</a>
 <p class="lead">检测站的摄像头贴近地面，轮胎、设备阴影和排气可能同时出现在画面里。为了让复核人员看清烟雾何时出现、如何扩散，我把单帧检测和连续视频一起保留下来。</p>
 <div class="pair feature"><figure><video controls playsinline preload="none" poster="media/plume.jpg" src="media/grading.mp4"></video><figcaption>后置机位 · 从尾管出现烟团到烟雾散开</figcaption></figure>
 <div><small>VIDEO　/　排烟过程</small><h3>先找烟团，再看烟色</h3><p>播放视频，注意红框如何跟随烟团扩大。烟雾散开时，框内会混入越来越多的白色背景。如果直接取整个框的平均灰度，测得的烟色就会偏浅。</p>
@@ -50,6 +51,7 @@
 <section id="fire" class="case">
 <small>02　/　FastAPI · MySQL · 多路视频</small>
 <h2>秸秆焚烧监测</h2>
+<a class="sourceLink" href="https://github.com/ZhangGuoyu327/straw-burning-detection">GitHub 源码 · 画面质量与火点去重 ↗</a>
 <p class="lead">山区远景里，一缕烟可能只占画面一角。同一处烟持续几分钟就能触发多次告警。我按通道检查画面质量，再根据位置和时间判断是否需要重复上报。</p>
 <div class="compare" data-pairs="fire"></div>
 <h3>其他机位的告警抓拍</h3><div class="gallery" data-set="fire"></div>
@@ -61,6 +63,7 @@
 <section id="soil" class="case">
 <small>03　/　YOLO · Python · 视频分段推理</small>
 <h2>无人机裸土识别</h2>
+<a class="sourceLink" href="https://github.com/ZhangGuoyu327/uav-bare-soil-detection">GitHub 源码 · 嵌套框过滤与合并 ↗</a>
 <p class="lead">从高空看，施工地块、翻耕田地和稀疏植被容易混在一起。拖动分隔线，对照河道、道路和施工边界，检查一个框内包含了哪些地表。</p>
 <div class="compare" data-pairs="soil"></div><h3>更多航拍场景 · 点击对照同帧原图</h3><div class="gallery" data-set="soil"></div>
 <div class="grid"><div><h3>自动获取巡查视频</h3><p>定时任务下载视频，按片段分配推理工作。程序记录已保存的帧，任务中断后可以检查进度，减少重复处理。</p></div>
@@ -79,6 +82,7 @@
 <section id="edge" class="case">
 <small>04　/　PyTorch → ONNX → RKNN</small>
 <h2>RK3588 边缘模型部署</h2>
+<a class="sourceLink" href="https://github.com/ZhangGuoyu327/rknn-model-deployment">GitHub 源码 · 模型转换与补边 ↗</a>
 <p class="lead">模型转换完成后，我在边缘设备上接入摄像头，检查输入尺寸、画面坐标和告警抓拍。现场机位不同，检测区域也需要跟着调整。</p>
 <div class="pair feature"><div class="gallery" data-set="device"></div>
 <div><h3>在设备上调整模型和抓拍方式</h3><p>这是裸土系统的推理配置页。更换模型后，可以测试设备能否加载文件，再调整置信度阈值和每秒检测帧数。把检测框颜色和文字背景分开设置，能让标签在浅色场地和深色植被上都看得清。</p>

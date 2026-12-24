@@ -6,6 +6,13 @@
 
 [![作品集首页](preview.png)](https://zhangguoyu327.github.io/)
 
+## 可运行的项目模块
+
+- [车辆黑烟检测 · 烟区五点采样](https://github.com/ZhangGuoyu327/vehicle-smoke-detection)
+- [秸秆焚烧监测 · 视频质量与告警去重](https://github.com/ZhangGuoyu327/straw-burning-detection)
+- [无人机裸土识别 · 航拍框后处理](https://github.com/ZhangGuoyu327/uav-bare-soil-detection)
+- [RK3588 部署 · ONNX 转换与图像预处理](https://github.com/ZhangGuoyu327/rknn-model-deployment)
+
 ## 车辆黑烟检测
 
 在检测站按机位设置排烟监测范围，结合烟区检测、林格曼分级和车牌识别，保留可供回看的证据帧和视频。点击下方画面查看对应的检测视频。
