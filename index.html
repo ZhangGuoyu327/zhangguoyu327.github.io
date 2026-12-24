@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZhangGuoyu327 · 计算机视觉与边缘 AI 实习作品集</title>
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="app.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="app.js?v=7"></script>
 </head>
 <body id="home">
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 11V2H11 M21 2H30V11 M30 21V30H21 M11 30H2V21"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>ZhangGuoyu327</a>
@@ -14,18 +14,19 @@
 <section class="hero">
 <div><small><i></i> COMPUTER VISION &nbsp; / &nbsp; PORTFOLIO</small>
 <h1>计算机视觉<br><em>与边缘 AI</em></h1>
-<p>我做环境监测和视频分析，把视觉模型部署到边缘设备。这里收录了检测站、山区监控和无人机巡查的现场画面，以及实验室人员跟踪原型。</p>
+<p>我做环境监测和视频分析，把视觉模型部署到边缘设备。这里收录了检测站、山区监控和无人机巡查的现场画面，以及人员跟踪和湿地鸟类识别原型。</p>
 <a class="cta" href="#projects">查看实测案例 <b>↓</b></a></div>
-<div class="mosaic" aria-label="五个项目入口">
+<div class="mosaic" aria-label="六个项目入口">
 <a href="#smoke"><img src="media/sample14.jpeg" alt="车尾烟团和中心采样区"><span>车辆黑烟检测</span></a>
 <a href="#fire"><img src="media/village.jpg" alt="村庄屋顶后升起的烟柱"><span>秸秆焚烧监测</span></a>
 <a href="#soil"><img src="media/bridge.jpg" alt="桥梁附近航拍检测"><span>航拍裸土识别</span></a>
 <a href="#edge"><img src="media/control.png" alt="模型和绘制样式配置界面"><span>边缘部署</span></a>
 <a href="#track"><svg viewBox="0 0 300 220" role="img" aria-label="跟踪框位置变化图" id="mini"></svg><span>人员跟踪</span></a>
+<a href="#bird"><img src="media/water.jpg" alt="浅水岸边的鸟类识别结果"><span>鸟类识别</span></a>
 </div>
 </section>
 <section id="projects">
-<div class="sectionTitle"><h2>项目实录</h2><small>FIELD NOTES / 05</small></div>
+<div class="sectionTitle"><h2>项目实录</h2><small>FIELD NOTES / 06</small></div>
 <p class="hint">以下为实习期间的阶段测试与现场记录，最终版本效果可能有所不同。点击图片可放大查看。</p>
 </section>
 <section id="smoke" class="case">
@@ -97,6 +98,7 @@
 <section id="track" class="case">
 <small>05　/　YOLO · ByteTrack · DeepFace</small>
 <h2>实验室人员跟踪原型</h2>
+<a class="sourceLink" href="https://github.com/ZhangGuoyu327/zhangguoyu327.github.io/tree/main/projects/person-tracking-lab">GitHub 源码 · 轨迹编号与卡尔曼预测 ↗</a>
 <p class="lead">镜头从一个工位移向另一个工位时，检测框会贴近画面边缘、消失，再出现。这个原型把逐帧人体检测、连续跟踪和身份识别分成三个步骤，方便判断是哪一步丢失了目标。</p>
 <div class="pair feature">
 <div><svg viewBox="0 0 560 332" id="trace" role="img" aria-label="从演示视频提取的边框位置和时间序列"></svg>
@@ -106,6 +108,16 @@
 <div class="grid"><div><h3>检测人体</h3><p>YOLO 给出每帧人体所在的矩形区域。坐姿、画面裁切和前景遮挡都会改变框的位置。</p></div>
 <div><h3>关联相邻帧</h3><p>ByteTrack 给连续出现的目标分配轨迹编号。镜头快速转动时，先看框能否连续关联，再检查编号有没有切换。</p></div>
 <div><h3>绑定身份</h3><p>原型用 DeepFace 将识别结果与轨迹关联。侧脸、口罩和多人同框仍会影响识别稳定性与处理速度，项目处于实验验证阶段。</p></div></div>
+</section>
+<section id="bird" class="case">
+<small>06　/　FastAPI · YOLO · SQLite</small>
+<h2>湿地鸟类识别原型</h2>
+<a class="sourceLink" href="https://github.com/ZhangGuoyu327/zhangguoyu327.github.io/tree/main/projects/wetland-bird-identification">GitHub 源码 · 鸟类识别与标注转换 ↗</a>
+<p class="lead">同一种鸟在浅水中觅食和停在岩石上时，轮廓和周围背景会有很大差异。这里保留了原型在不同场景下的输出，框上文字为模型预测，尚未经专家鉴定。</p>
+<div class="gallery" data-set="bird"></div>
+<div class="grid"><div><h3>整理训练标注</h3><p>将 CUB 数据中的左上角坐标和宽高转换为 YOLO 使用的中心点及归一化宽高。逐一核对类别索引，避免标签与训练顺序错位。</p></div>
+<div><h3>复用单帧检测</h3><p>图片、视频和摄像头画面共用检测逻辑。模型路径不变时复用已加载的实例，逐帧解析位置、置信度和类别名称。</p></div>
+<div><h3>把标签对应到物种</h3><p>把模型输出的英文标签与物种表关联，在画面上显示名称，保留原始预测框。相似物种仍需结合拍摄环境和更多角度复核。</p></div></div>
 </section>
 <section id="process" class="case">
 <small>WORK LOG　/　DATA → DEPLOYMENT</small><h2>从样本整理到现场复核</h2>

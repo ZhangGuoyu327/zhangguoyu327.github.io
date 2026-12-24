@@ -13,6 +13,10 @@
 - [无人机裸土识别 · 航拍框后处理](https://github.com/ZhangGuoyu327/uav-bare-soil-detection)
 - [RK3588 部署 · ONNX 转换与图像预处理](https://github.com/ZhangGuoyu327/rknn-model-deployment)
 
+- [轨迹编号与卡尔曼预测](projects/person-tracking-lab/)
+
+- [鸟类识别与标注转换](projects/wetland-bird-identification/)
+
 ## 车辆黑烟检测
 
 在检测站按机位设置排烟监测范围，结合烟区检测、林格曼分级和车牌识别，保留可供回看的证据帧和视频。点击下方画面查看对应的检测视频。
@@ -57,6 +61,10 @@
 ## 实验室人员跟踪原型
 
 YOLO 检测人体，ByteTrack 关联相邻帧，DeepFace 将识别结果与轨迹关联。[逐帧查看检测框](https://zhangguoyu327.github.io/#track) 展示从原始演示视频提取的位置变化，不包含人员原始影像。
+
+## 湿地鸟类识别原型
+
+[查看不同背景下的预测样例](https://zhangguoyu327.github.io/#bird)。模型输出与物种表关联，支持图片、视频和摄像头输入。样例为模型预测，未经专家鉴定。
 
 ## 本地体验
 

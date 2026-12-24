@@ -159,3 +159,7 @@ td,th{padding:6px 2px}
 }
 
 .sourceLink{color:var(--lime);font-size:14px;display:inline-block;padding:5px 0}.sourceLink:hover{text-decoration:underline}
+
+.mosaic a:nth-child(n){grid-column:span 2;aspect-ratio:1.06}
+[data-set=bird] img{aspect-ratio:4/3}
+@media(max-width:540px){.mosaic a:nth-child(n){grid-column:span 3;aspect-ratio:1.4}.hero{padding-top:24px}.hero h1{font-size:40px;margin:14px 0}.hero p{font-size:14px}.cta{margin-top:0}}
