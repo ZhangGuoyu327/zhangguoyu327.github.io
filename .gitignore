@@ -50,3 +50,6 @@
 /projects/*
 !/projects/person-tracking-lab/
 !/projects/wetland-bird-identification/
+!/media/review-records.png
+!/media/review-event.png
+!/media/review-evidence.png

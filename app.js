@@ -8,9 +8,10 @@ const sets={
  fire:[[58,'疑似烟柱 · 山坡远景'],[62,'疑似烟柱 · 屋顶后方'],[66,'疑似烟柱 · 居民区远景']],
  soil:[[91,'城市地块 · 大面积裸土'],[82,'田块边缘 · 植被与翻耕区'],[86,'绿地边缘 · 局部候选区']]
 }
-const path=id=>'media/'+id+([13,27,38,'control'].includes(id)?'.png':id===14||String(id).startsWith('sample')?'.jpeg':'.jpg')
+const path=id=>'media/'+id+([13,27,38,'control','review-records','review-event','review-evidence'].includes(id)?'.png':id===14||String(id).startsWith('sample')?'.jpeg':'.jpg')
 let current,position
 function show(list,n){
+ setScale(false)
  current=list
  position=(n+list.length)%list.length
  const [id,title]=list[position]
@@ -129,3 +130,53 @@ function plot(){
 }
 $('scrub').oninput=plot
 plot()
+
+// The report, individual events and frame-level observations have different scopes.
+const reviewSteps=[
+ ['review-records','先找到这次检测','按时间、检测线和复核状态缩小范围。第一条记录列出 10 个事件段。打开详情后，可以逐段查看烟色变化。','记录显示 3.8 级','当前状态为待复核','查看第 1 段 →'],
+ ['review-event','把视频定位到烟色峰值','第 1 段从 43.7 秒持续到 51.7 秒。复核时可以从峰值附近开始回看，再往前后确认烟雾从哪里出现。','第 1 段为 2.6 级','46.3 秒处达到 2.7 级','切换到第 7 段 →'],
+ ['review-evidence','用证据帧检查遮挡','第 7 段详情提示暂无证据视频。下方仍可查看整次检测的证据帧，逐张检查红框是否落在地面、设备或经过的人员身上。','第 7 段为 3.2 级','整次检测共 25 张证据帧','返回上报记录 ↺']
+]
+const reviewButtons=[...document.querySelectorAll('.steps button')]
+const reviewImage=$('reviewOpen').querySelector('img')
+function selectReview(i){
+ const [id,title,body,value,note,action]=reviewSteps[i]
+ reviewButtons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n))
+ reviewImage.src=path(id)
+ reviewImage.alt=title
+ $('reviewOpen').dataset.step=i
+ document.querySelector('.notes h4').textContent=title
+ document.querySelector('.notes p').textContent=body
+ $('readout').textContent=value+'\n'+note
+ $('advance').textContent=action
+ $('advance').onclick=()=>selectReview((i+1)%3)
+ $('reviewOpen').onclick=()=>show(reviewSteps,i)
+}
+reviewButtons.forEach((b,i)=>b.onclick=()=>selectReview(i))
+selectReview(0)
+
+function setScale(on){
+ $('pan').classList.toggle('magnified',on)
+ $('scale').textContent=on?'适应窗口':'放大细看'
+ $('scale').setAttribute('aria-pressed',on)
+ $('pan').scrollTo(0,0)
+}
+$('scale').onclick=() => setScale(!$('pan').classList.contains('magnified'))
+$('zoom').onclick=()=>$('scale').click()
+$('viewer').onclick=e=>{
+ if(e.target===$('viewer'))$('viewer').close()
+}
+const links=[...document.querySelectorAll('#caseNav a[href]:not([href="#home"])')]
+const chapters=links.map(a=>document.querySelector(a.hash))
+function highlight(){
+ const index=chapters.reduce((active,el,i)=>el.getBoundingClientRect().top<=150?i:active,0)
+ links.forEach((link,i)=>{
+  if(index===i)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ })
+}
+window.addEventListener('scroll',highlight,{passive:true})
+highlight()
+document.addEventListener('play',event=>{
+ if(event.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==event.target)v.pause()})
+},true)

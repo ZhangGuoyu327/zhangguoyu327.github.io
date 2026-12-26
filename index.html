@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ZhangGuoyu327 的计算机视觉作品集，展示黑烟事件复核、山区烟雾监测、航拍裸土识别、RK3588 部署、人员跟踪与鸟类识别的现场画面和项目源码。">
 <title>ZhangGuoyu327 · 计算机视觉与边缘 AI 实习作品集</title>
-<link rel="stylesheet" href="style.css?v=7">
-<script defer src="app.js?v=7"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script defer src="app.js?v=8"></script>
 </head>
 <body id="home">
 <header><div class="wrap bar"><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 11V2H11 M21 2H30V11 M30 21V30H21 M11 30H2V21"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg>ZhangGuoyu327</a>
 <nav><a href="#projects">项目</a><a href="#process">工作记录</a><a href="https://github.com/ZhangGuoyu327">GitHub ↗</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
-<div><small><i></i> COMPUTER VISION &nbsp; / &nbsp; PORTFOLIO</small>
+<div><small><i></i> 软件工程硕士在读 · 2027 届</small>
 <h1>计算机视觉<br><em>与边缘 AI</em></h1>
-<p>我做环境监测和视频分析，把视觉模型部署到边缘设备。这里收录了检测站、山区监控和无人机巡查的现场画面，以及人员跟踪和湿地鸟类识别原型。</p>
-<a class="cta" href="#projects">查看实测案例 <b>↓</b></a></div>
+<p>我用 Python 和 YOLO 开发视频分析系统，负责从样本整理、模型训练到 RK3588 部署的工作。我的项目让巡查人员能从长视频中定位异常，回看证据并复核告警。</p>
+<a class="cta" href="#projects">浏览项目 <b>↓</b></a><a class="jump" href="#review">看系统界面 ↗</a></div>
 <div class="mosaic" aria-label="六个项目入口">
 <a href="#smoke"><img src="media/sample14.jpeg" alt="车尾烟团和中心采样区"><span>车辆黑烟检测</span></a>
 <a href="#fire"><img src="media/village.jpg" alt="村庄屋顶后升起的烟柱"><span>秸秆焚烧监测</span></a>
@@ -29,11 +30,27 @@
 <div class="sectionTitle"><h2>项目实录</h2><small>FIELD NOTES / 06</small></div>
 <p class="hint">以下为实习期间的阶段测试与现场记录，最终版本效果可能有所不同。点击图片可放大查看。</p>
 </section>
+<nav id="caseNav" aria-label="项目快速导航">
+<a href="#smoke">车辆黑烟</a><a href="#fire">焚烧监测</a><a href="#soil">航拍裸土</a><a href="#edge">边缘部署</a><a href="#track">人员跟踪</a><a href="#bird">鸟类识别</a><a href="#home" aria-label="回到首页">↑</a>
+</nav>
 <section id="smoke" class="case">
-<small>01　/　OpenCV · FFmpeg · RKNN</small>
+<small>01　/　YOLO · OpenCV · FFmpeg · CUDA / RKNN</small>
 <h2>车辆黑烟检测</h2>
 <a class="sourceLink" href="https://github.com/ZhangGuoyu327/vehicle-smoke-detection">GitHub 源码 · 烟区五点采样 ↗</a>
-<p class="lead">检测站的摄像头贴近地面，轮胎、设备阴影和排气可能同时出现在画面里。为了让复核人员看清烟雾何时出现、如何扩散，我把单帧检测和连续视频一起保留下来。</p>
+<p class="lead">检测站的低机位容易拍到轮胎、设备阴影和深色衣物。为了让复核人员看清烟雾从哪里出现、持续多久，我把烟区检测、烟色分级和视频取证串在一起。</p>
+<section id="review" aria-label="黑烟复核系统截图">
+<small>GPU / CUDA　·　系统实拍</small>
+<h3>一条上报记录，如何找到需要复核的几秒？</h3>
+<div class="steps" role="group" aria-label="切换系统截图">
+<button aria-pressed="true">01　筛选记录</button><button aria-pressed="false">02　定位事件</button><button aria-pressed="false">03　核对证据</button>
+</div>
+<div class="walk">
+<button id="reviewOpen" aria-label="放大当前系统截图"><img src="media/review-records.png" loading="lazy" alt="上报记录管理界面"><span>查看完整截图 ⤢</span></button>
+<div class="notes" aria-live="polite"><h4></h4><p></p><div id="readout"></div><button id="advance"></button></div>
+</div>
+<p class="hint">这是 GPU 版视频测试的同一条待复核记录。截图中的数值只描述这次测试，页面不连接业务后台。</p>
+</section>
+<h3>回到现场，烟色等级是怎样算出来的？</h3>
 <div class="pair feature"><figure><video controls playsinline preload="none" poster="media/plume.jpg" src="media/grading.mp4"></video><figcaption>后置机位 · 从尾管出现烟团到烟雾散开</figcaption></figure>
 <div><small>VIDEO　/　排烟过程</small><h3>先找烟团，再看烟色</h3><p>播放视频，注意红框如何跟随烟团扩大。烟雾散开时，框内会混入越来越多的白色背景。如果直接取整个框的平均灰度，测得的烟色就会偏浅。</p>
 <p>下面两张图展示早期的中心采样方案。红框标出模型检测到的烟区，绿色小框标出用于计算烟色的部分。后续版本加入四角采样，方便对照烟团内部的深浅差异。</p></div></div>
@@ -132,5 +149,5 @@
 <p>交并比（IoU）是交集面积除以并集面积。这个实验使用合成数据，当交并比达到 0.5 时，虚线标出合并范围。阈值仅用于演示。</p></div></article></details>
 <footer><a href="https://github.com/ZhangGuoyu327">ZhangGuoyu327 ↗</a><a href="#home">回到顶部 ↑</a></footer>
 </main>
-<dialog id="viewer"><div class="controls"><span id="label"></span><button id="close">关闭 ×</button></div><img id="zoom" alt=""><div class="controls"><button id="prev">← 上一张</button><a id="original" target="_blank" rel="noopener">查看大图 ↗</a><button id="next">下一张 →</button></div></dialog>
+<dialog id="viewer" aria-labelledby="label"><div class="controls"><span id="label"></span><button id="close">关闭 ×</button></div><div id="pan"><img id="zoom" alt=""></div><div class="controls"><button id="prev">← 上一张</button><button id="scale">放大细看</button><a id="original" target="_blank" rel="noopener">原图 ↗</a><button id="next">下一张 →</button></div></dialog>
 </body></html>

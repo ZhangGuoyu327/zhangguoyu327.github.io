@@ -25,6 +25,12 @@
 
 [侧向机位视频](media/clip1.mp4) · [摄像头选区界面](media/13.png) · [现场检测抓拍](media/14.jpeg)
 
+### 从上报到复核
+
+[切换查看三张系统截图](https://zhangguoyu327.github.io/#review)。在 GPU 版平台上，先按检测线、时间和复核状态筛选记录，再进入事件详情，对照段内峰值、视频和证据帧。
+
+[![黑烟检测上报详情与分段证据](media/review-event.png)](https://zhangguoyu327.github.io/#review)
+
 ### 排烟与烟色采样
 
 [播放后置机位的排烟视频](media/grading.mp4)。模型用红框标记烟团，早期分级方案在中心绿色区域采样，后续版本增加了四角采样。
